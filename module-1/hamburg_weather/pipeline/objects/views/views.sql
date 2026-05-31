@@ -7,8 +7,8 @@ SELECT
     TO_VARCHAR(hd.date_valid_std, 'YYYY-MM') AS yyyy_mm,
     pc.city_name AS city,
     c.country AS country_desc
-FROM WEATHERSOURCE_SNOWFLAKE_GOLDEN_DEMO_TILE.onpoint_id.history_day hd
-JOIN WEATHERSOURCE_SNOWFLAKE_GOLDEN_DEMO_TILE.onpoint_id.postal_codes pc
+FROM PELMOREX_WEATHER_SOURCE_FROSTBYTE.onpoint_id.history_day hd
+JOIN PELMOREX_WEATHER_SOURCE_FROSTBYTE.onpoint_id.postal_codes pc
     ON pc.postal_code = hd.postal_code
     AND pc.country = hd.country
 JOIN {{env}}_tasty_bytes.raw_pos.country c
